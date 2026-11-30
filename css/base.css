@@ -8,8 +8,8 @@
 }
 
 body {
-  /* Vazirmatn را در مرحله بعد اضافه می‌کنیم؛ تا آن موقع Tahoma جایگزین است */
-  font-family: Vazirmatn, Tahoma, sans-serif;
+  /* اگر فونت لود نشد، Tahoma و بعد فونت پیش‌فرض سیستم جایگزین می‌شود */
+  font-family: "Vazirmatn", Tahoma, sans-serif;
   color: var(--color-text);
   background-color: var(--color-page);
 }
