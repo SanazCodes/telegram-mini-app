@@ -1,0 +1,15 @@
+/* base.css — قواعد پایه برای کل برنامه */
+
+/* پهنا و ارتفاع شامل padding و border هم بشود تا محاسبه اندازه‌ها ساده بماند */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  /* Vazirmatn را در مرحله بعد اضافه می‌کنیم؛ تا آن موقع Tahoma جایگزین است */
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-page);
+}

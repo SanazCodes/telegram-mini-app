@@ -1,0 +1,66 @@
+/* tokens.css — تنها جایی که رنگ، شعاع، فاصله و اندازه فونت تعریف می‌شود.
+   منبع: بخش ۸ مشخصات (سیستم طراحی). فعلاً فقط تم روشن. */
+
+:root {
+  /* ---------- رنگ‌ها ---------- */
+  --color-page: #f9eeed; /* پس‌زمینه صفحه */
+  --color-card: #fffbfa; /* کارت */
+  --color-surface: #fff8f6; /* نوار پایین و پنجره‌ها */
+
+  --color-text: #1f1a19; /* متن اصلی */
+  --color-text-secondary: #5f5755; /* متن ثانویه */
+  --color-text-label: #4a4442; /* برچسب */
+  --color-text-hint: #7a6f6c; /* راهنمای فیلد */
+
+  --color-green: #087a3f; /* سبز اصلی: متن، آیکون، دکمه اصلی */
+  --color-green-fill: #0a8f48; /* سبز پر: دکمه مرکزی، کلید روشن، تیک */
+  --color-green-bg: #d9f2d6; /* زمینه سبز */
+  --color-green-bg-done: #e4f5dc; /* ردیف انجام‌شده */
+
+  --color-urgent: #c62f45; /* قرمز فوری */
+  --color-urgent-bg: #fde6e9; /* زمینه ردیف فوری */
+
+  --color-field-border: #948986; /* کادر فیلد */
+  --color-switch-off: #8a817e; /* کلید خاموش */
+
+  --color-divider-card: #efe3e1; /* خط جداکننده داخل کارت */
+  --color-divider-page: #e5d6d4; /* خط جداکننده روی صفحه */
+
+  /* رنگ دسته‌ها (۸ رنگ) */
+  --color-cat-1: #087a3f;
+  --color-cat-2: #8a5a00;
+  --color-cat-3: #2f5f9e;
+  --color-cat-4: #6b4a8a;
+  --color-cat-5: #c62f45;
+  --color-cat-6: #0f766e;
+  --color-cat-7: #b83280;
+  --color-cat-8: #4a4442;
+
+  /* ---------- شعاع گوشه‌ها ---------- */
+  --radius-field: 14px;
+  --radius-button: 16px;
+  --radius-card: 18px;
+  --radius-chip: 22px;
+  --radius-dialog: 24px; /* پنجره و پاپ‌آپ */
+  --radius-nav: 28px; /* نوار پایین */
+
+  /* ---------- فاصله‌ها ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  /* ---------- اندازه فونت ---------- */
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-15: 15px;
+  --font-size-16: 16px;
+  --font-size-17: 17px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+
+  /* ---------- دسترسی‌پذیری ---------- */
+  --tap-min: 44px; /* حداقل اندازه هدف لمس */
+}
