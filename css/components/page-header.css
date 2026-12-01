@@ -1,0 +1,41 @@
+/* page-header.css — سربرگ صفحه‌های ثانویه: فلش بازگشت و عنوان (از بوم) */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 14px var(--space-2) var(--space-1); /* ۱۴ از بوم است */
+}
+
+.page-header__back {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-green);
+  cursor: pointer;
+}
+
+.page-header__back .icon {
+  --icon-size: 24px;
+}
+
+/* فلش در بوم ضخامت ۲.۲ دارد */
+.page-header__back svg {
+  stroke-width: 2.2;
+}
+
+.page-header__title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-20);
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--color-green);
+}

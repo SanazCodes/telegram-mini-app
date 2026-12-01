@@ -27,3 +27,11 @@ body {
   min-height: 0; /* بدون این، محتوای بلند منو را از صفحه بیرون می‌راند */
   overflow-y: auto;
 }
+
+/* هر صفحه کامل (مثل «یادداشت جدید») یک .screen است: ستونی که کل #app را پر می‌کند */
+.screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}

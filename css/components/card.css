@@ -1,0 +1,9 @@
+/* card.css — کارت سفید با گوشه گرد؛ در همه صفحه‌ها تکرار می‌شود (در بوم: bx) */
+
+.card {
+  margin: var(--space-2) var(--space-4) 0;
+  background-color: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}

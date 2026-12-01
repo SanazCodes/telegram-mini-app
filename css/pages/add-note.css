@@ -1,0 +1,47 @@
+/* add-note.css — صفحه «یادداشت جدید» (از بوم: TaskSettings) */
+
+.add-note__content {
+  padding-block-end: var(--space-4);
+}
+
+/* کارت عنوان در این صفحه ۱۲ پیکسل از سربرگ فاصله دارد (در بوم ۱۲) */
+.add-note__fields {
+  margin-block-start: var(--space-3);
+}
+
+.add-note__title {
+  display: block;
+  width: 100%;
+  padding: var(--space-4);
+  border: 0;
+  background: none;
+  font-size: var(--font-size-17);
+  line-height: normal; /* مثل بوم؛ normalize.css مقدار ۱.۱۵ می‌گذارد و کارت را کوتاه می‌کند */
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.add-note__description {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: 0;
+  background: none;
+  resize: none;
+  font-size: var(--font-size-15);
+  line-height: 24px;
+  color: var(--color-text);
+}
+
+.add-note__title::placeholder,
+.add-note__description::placeholder {
+  color: var(--color-text-hint);
+  font-weight: 400;
+}
+
+.add-note__divider {
+  height: 1px;
+  margin-inline: var(--space-4);
+  background-color: var(--color-divider-card);
+}

@@ -31,11 +31,12 @@ function createTab(id, activeId) {
   return link;
 }
 
-function createAddButton() {
+function createAddButton(onAdd) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "bottom-nav__add";
   button.setAttribute("aria-label", "افزودن یادداشت");
+  button.addEventListener("click", () => onAdd?.());
 
   const circle = document.createElement("span");
   circle.className = "bottom-nav__add-circle";
@@ -48,15 +49,15 @@ function createAddButton() {
   return button;
 }
 
-// active: "today" یا "notes"
-export function createBottomNav({ active }) {
+// active: "today" یا "notes"؛ onAdd: تابعی که با لمس «افزودن» صدا زده می‌شود
+export function createBottomNav({ active, onAdd }) {
   const nav = document.createElement("nav");
   nav.className = "bottom-nav";
   nav.setAttribute("aria-label", "ناوبری اصلی");
 
   nav.append(
     createTab("today", active),
-    createAddButton(),
+    createAddButton(onAdd),
     createTab("notes", active),
   );
   return nav;
