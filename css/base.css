@@ -13,3 +13,17 @@ body {
   color: var(--color-text);
   background-color: var(--color-page);
 }
+
+/* قاب برنامه: سربرگ بالا، محتوا وسط (اسکرول‌شونده)، منوی پایین */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh; /* مرورگرهایی که dvh را بلدند، ارتفاع واقعی صفحه را می‌گیرند */
+}
+
+.app-content {
+  flex: 1;
+  min-height: 0; /* بدون این، محتوای بلند منو را از صفحه بیرون می‌راند */
+  overflow-y: auto;
+}
