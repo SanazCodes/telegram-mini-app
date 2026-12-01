@@ -1,0 +1,55 @@
+/* header.css — سربرگ تب‌های اصلی (مقدارها از بوم، برد «امروز») */
+
+.app-header {
+  --header-btn-size: 40px; /* قطر دایره دکمه‌ها */
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3); /* احتیاطی برای عنوان طولانی؛ در بوم نیست */
+  padding-block: var(--space-5) 0;
+  padding-inline: var(--space-5);
+}
+
+.app-header__title {
+  margin: 0;
+  font-size: var(--font-size-24);
+  line-height: 34px;
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.app-header__date {
+  margin: 0;
+  font-size: var(--font-size-13);
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+
+.app-header__actions {
+  display: flex;
+  gap: var(--space-2);
+  padding-block-start: 2px;
+}
+
+.app-header__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--header-btn-size);
+  height: var(--header-btn-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-card);
+  color: var(--color-green);
+  box-shadow: var(--shadow-icon-button);
+  cursor: pointer;
+}
+
+/* ناحیه لمس را تا ۴۴×۴۴ بزرگ می‌کند بی‌آنکه ظاهر دایره عوض شود */
+.app-header__btn::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--header-btn-size) - var(--tap-min)) / 2);
+}
