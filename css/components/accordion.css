@@ -1,0 +1,52 @@
+/* accordion.css — باکس بازشونده (مقدارها از بوم) */
+
+.accordion__summary {
+  font-size: var(--font-size-13);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+/* خلاصه خالی جایی نمی‌گیرد و فاصله اضافه نمی‌سازد */
+.accordion__summary:empty {
+  display: none;
+}
+
+.accordion__chevron {
+  color: var(--color-text-secondary);
+}
+
+.accordion__chevron svg {
+  stroke-width: 2.4;
+}
+
+.accordion__chevron--up {
+  display: none;
+}
+
+/* وقتی باکس باز است: فلش بالا‌رو، و خلاصه پنهان */
+.accordion__header[aria-expanded="true"] .accordion__chevron--down {
+  display: none;
+}
+
+.accordion__header[aria-expanded="true"] .accordion__chevron--up {
+  display: inline-flex;
+}
+
+.accordion__header[aria-expanded="true"] .accordion__summary {
+  display: none;
+}
+
+.accordion__body {
+  padding: 0 var(--space-4) var(--space-4);
+  border-top: 1px solid var(--color-divider-card);
+}
+
+/* اولویت فوری: آیکون و خلاصه قرمز */
+.accordion--urgent .box-header__icon {
+  color: var(--color-urgent);
+}
+
+.accordion--urgent .accordion__summary {
+  color: var(--color-urgent);
+  font-weight: 700;
+}

@@ -1,0 +1,41 @@
+/* switch.css — کلید روشن/خاموش (در بوم: sw)؛ وضعیتش از aria-checked خوانده می‌شود */
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background-color: var(--color-switch-off);
+  cursor: pointer;
+}
+
+/* دکمه گرد داخل کلید؛ خاموش: سمت شروع (در RTL راست) */
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--color-on-green);
+}
+
+.switch[aria-checked="true"] {
+  background-color: var(--color-green-fill);
+}
+
+.switch[aria-checked="true"]::after {
+  inset-inline-start: auto;
+  inset-inline-end: 3px;
+}
+
+/* ناحیه لمس را تا ۴۴ پیکسل بالا و پایین بزرگ می‌کند */
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: calc((28px - var(--tap-min)) / 2) 0;
+}

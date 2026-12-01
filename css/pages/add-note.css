@@ -45,3 +45,19 @@
   margin-inline: var(--space-4);
   background-color: var(--color-divider-card);
 }
+
+/* ردیف کلید «فوری» داخل باکس اولویت */
+.add-note__switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-size: var(--font-size-15);
+}
+
+.add-note__hint {
+  margin: 0;
+  font-size: var(--font-size-12);
+  line-height: 18px;
+  color: var(--color-text-secondary);
+}

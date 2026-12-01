@@ -1,4 +1,4 @@
-/* card.css — کارت سفید با گوشه گرد؛ در همه صفحه‌ها تکرار می‌شود (در بوم: bx) */
+/* card.css — کارت سفید با گوشه گرد و سرتیتر باکس (در بوم: bx و bh) */
 
 .card {
   margin: var(--space-2) var(--space-4) 0;
@@ -6,4 +6,36 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   overflow: hidden;
+}
+
+/* سرتیتر باکس: آیکون، عنوان (و اگر لازم شد خلاصه و فلش) */
+.box-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  font-size: var(--font-size-15);
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: start;
+}
+
+.box-header--compact {
+  min-height: 48px;
+}
+
+.box-header .icon {
+  --icon-size: 22px;
+}
+
+.box-header__icon {
+  color: var(--color-green);
+}
+
+.box-header__title {
+  flex: 1;
 }

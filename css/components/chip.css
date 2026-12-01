@@ -1,0 +1,26 @@
+/* chip.css — چیپ گرد (در بوم: pl) */
+
+.chip {
+  flex: none;
+  height: 44px;
+  padding-inline: 14px;
+  border: 1.5px solid var(--color-green-fill);
+  border-radius: var(--radius-chip);
+  background: none;
+  color: var(--color-green);
+  font-size: var(--font-size-14);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip--dashed {
+  border-style: dashed;
+}
+
+/* انتخاب‌شده: زمینه سبز پر؛ وضعیت فقط با رنگ حاشیه نیست */
+.chip.is-selected {
+  background-color: var(--color-green);
+  border-color: var(--color-green);
+  color: var(--color-on-green);
+}

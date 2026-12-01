@@ -1,25 +1,22 @@
-// add-note.js — صفحه «یادداشت جدید» (فعلاً: عنوان، توضیحات و دکمه ذخیره)
+// add-note.js — صفحه «یادداشت جدید»
+// فعلاً: عنوان، توضیحات، دسته، اولویت و دکمه ذخیره.
 import { createPageHeader } from "../components/page-header.js";
+import { createAccordion } from "../components/accordion.js";
+import { createCategoryPicker } from "../components/category-picker.js";
+import { createSwitch } from "../components/switch.js";
+import { categories } from "../data/categories.js";
 
-// onBack و onSave را app.js می‌دهد؛ صفحه نمی‌داند بعد از آن‌ها به کجا می‌رویم.
-export function createAddNotePage({ onBack, onSave }) {
-  const screen = document.createElement("div");
-  screen.className = "screen";
-
-  const header = createPageHeader({ title: "یادداشت جدید", onBack });
-
-  // ---------- محتوا ----------
-  const content = document.createElement("main");
-  content.className = "app-content add-note__content";
-
-  const fields = document.createElement("div");
-  fields.className = "card add-note__fields";
+// کارت عنوان و توضیحات
+function createFieldsCard({ onTitleInput, onDescriptionInput }) {
+  const card = document.createElement("div");
+  card.className = "card add-note__fields";
 
   const titleInput = document.createElement("input");
   titleInput.type = "text";
   titleInput.className = "add-note__title";
   titleInput.placeholder = "عنوان یادداشت";
   titleInput.setAttribute("aria-label", "عنوان یادداشت");
+  titleInput.addEventListener("input", () => onTitleInput(titleInput.value));
 
   const divider = document.createElement("div");
   divider.className = "add-note__divider";
@@ -29,29 +26,116 @@ export function createAddNotePage({ onBack, onSave }) {
   descriptionInput.className = "add-note__description";
   descriptionInput.placeholder = "چی می‌خوای یادداشت کنی؟";
   descriptionInput.setAttribute("aria-label", "توضیحات");
+  descriptionInput.addEventListener("input", () =>
+    onDescriptionInput(descriptionInput.value),
+  );
 
-  fields.append(titleInput, divider, descriptionInput);
-  content.append(fields);
+  card.append(titleInput, divider, descriptionInput);
+  return card;
+}
 
-  // ---------- نوار ذخیره ----------
+// باکس اولویت: کلید «فوری» + راهنما
+function createPriorityBox({ onUrgentChange }) {
+  const row = document.createElement("div");
+  row.className = "add-note__switch-row";
+
+  const label = document.createElement("span");
+  label.textContent = "فوری";
+
+  const body = document.createElement("div");
+
+  // خلاصه کنار عنوان باکس را بعد از ساخته شدن باکس تنظیم می‌کنیم
+  const urgentSwitch = createSwitch({
+    label: "فوری",
+    onChange: (isOn) => {
+      priority.setSummary(isOn ? "فوری" : "");
+      onUrgentChange(isOn);
+    },
+  });
+
+  row.append(label, urgentSwitch);
+
+  const hint = document.createElement("p");
+  hint.className = "add-note__hint";
+  hint.textContent = "یادداشت فوری بالای کارهای امروز می‌آید.";
+
+  body.append(row, hint);
+
+  const priority = createAccordion({
+    iconName: "urgent",
+    title: "اولویت",
+    body,
+    urgent: true,
+  });
+  return priority.element;
+}
+
+// نوار پایین با دکمه ذخیره
+function createSaveBar({ onSave }) {
   const bar = document.createElement("div");
   bar.className = "action-bar";
 
-  const saveButton = document.createElement("button");
-  saveButton.type = "button";
-  saveButton.className = "primary-button";
-  saveButton.textContent = "ذخیره";
-  saveButton.disabled = true; // عنوان الزامی است؛ تا پر نشود ذخیره غیرفعال می‌ماند
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "primary-button";
+  button.textContent = "ذخیره";
+  button.disabled = true; // عنوان الزامی است؛ تا پر نشود ذخیره غیرفعال می‌ماند
+  button.addEventListener("click", () => onSave());
 
-  bar.append(saveButton);
+  bar.append(button);
 
-  // با هر تایپ در عنوان، وضعیت دکمه را دوباره حساب می‌کنیم
-  titleInput.addEventListener("input", () => {
-    saveButton.disabled = titleInput.value.trim() === "";
-  });
+  return {
+    element: bar,
+    setEnabled(enabled) {
+      button.disabled = !enabled;
+    },
+  };
+}
 
-  saveButton.addEventListener("click", () => onSave?.());
+// onBack و onSave را app.js می‌دهد؛ صفحه نمی‌داند بعد از آن‌ها به کجا می‌رویم.
+export function createAddNotePage({ onBack, onSave }) {
+  // هر چه کاربر وارد می‌کند اینجا جمع می‌شود (برای ذخیره بعداً)
+  const draft = {
+    title: "",
+    description: "",
+    categoryId: null,
+    isUrgent: false,
+  };
 
-  screen.append(header, content, bar);
+  const screen = document.createElement("div");
+  screen.className = "screen";
+
+  const header = createPageHeader({ title: "یادداشت جدید", onBack });
+
+  const saveBar = createSaveBar({ onSave: () => onSave?.({ ...draft }) });
+
+  const content = document.createElement("main");
+  content.className = "app-content add-note__content";
+
+  // ترتیب باکس‌ها همان ترتیب بوم است؛ چک‌لیست، تاریخ و واگذاری در مراحل بعد اضافه می‌شوند.
+  content.append(
+    createFieldsCard({
+      onTitleInput: (value) => {
+        draft.title = value;
+        saveBar.setEnabled(value.trim() !== "");
+      },
+      onDescriptionInput: (value) => {
+        draft.description = value;
+      },
+    }),
+    createCategoryPicker({
+      categories,
+      onChange: (id) => {
+        draft.categoryId = id;
+      },
+    }),
+    createPriorityBox({
+      onUrgentChange: (isOn) => {
+        draft.isUrgent = isOn;
+      },
+    }),
+  );
+
+  screen.append(header, content, saveBar.element);
   return screen;
 }
