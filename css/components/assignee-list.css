@@ -1,0 +1,75 @@
+/* assignee-list.css — فهرست واگذاری (مقدارها از بوم، برد «واگذاری») */
+
+.assignee-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-divider-card);
+  background: none;
+  font-size: var(--font-size-15);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.assignee-list__name {
+  flex: 1;
+}
+
+.assignee-list__avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-green-bg);
+  color: var(--color-green);
+  font-size: var(--font-size-15);
+  font-weight: 700;
+}
+
+.assignee-list__avatar--none {
+  background-color: var(--color-divider-card);
+  color: var(--color-text-secondary);
+}
+
+.assignee-list__avatar--none .icon {
+  --icon-size: 18px;
+}
+
+.assignee-list__avatar--invite {
+  background-color: var(--color-green);
+  color: var(--color-on-green);
+}
+
+.assignee-list__avatar--invite .icon {
+  --icon-size: 22px;
+}
+
+/* «+» در این آواتار ضخامت ۲.۴ دارد */
+.assignee-list__avatar--invite svg {
+  stroke-width: 2.4;
+}
+
+.assignee-list__row--invite {
+  border-bottom: 0;
+  color: var(--color-green);
+  font-weight: 700;
+}
+
+/* تیک: فقط روی ردیف انتخاب‌شده دیده می‌شود */
+.assignee-list__check {
+  --icon-size: 22px;
+  display: none;
+  color: var(--color-green);
+}
+
+.assignee-list__row[aria-pressed="true"] .assignee-list__check {
+  display: inline-flex;
+}

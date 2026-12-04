@@ -1,10 +1,12 @@
 // add-note.js — صفحه «یادداشت جدید»
-// فعلاً: عنوان، توضیحات، دسته، اولویت و دکمه ذخیره.
+// فعلاً: عنوان، توضیحات، دسته، اولویت، واگذاری و دکمه ذخیره.
 import { createPageHeader } from "../components/page-header.js";
 import { createAccordion } from "../components/accordion.js";
 import { createCategoryPicker } from "../components/category-picker.js";
+import { createAssigneeList } from "../components/assignee-list.js";
 import { createSwitch } from "../components/switch.js";
 import { categories } from "../data/categories.js";
+import { friends } from "../data/friends.js";
 
 // کارت عنوان و توضیحات
 function createFieldsCard({ onTitleInput, onDescriptionInput }) {
@@ -70,6 +72,25 @@ function createPriorityBox({ onUrgentChange }) {
   return priority.element;
 }
 
+// باکس واگذاری به دیگران
+function createAssignBox({ onAssigneeChange }) {
+  // دوست انتخاب‌شده، خلاصه کنار عنوان باکس می‌شود (برای «بدون واگذاری» خالی)
+  const list = createAssigneeList({
+    friends,
+    onChange: (friend) => {
+      assign.setSummary(friend ? friend.name : "");
+      onAssigneeChange(friend ? friend.id : null);
+    },
+  });
+
+  const assign = createAccordion({
+    iconName: "user-plus",
+    title: "واگذاری به دیگران",
+    body: list,
+  });
+  return assign.element;
+}
+
 // نوار پایین با دکمه ذخیره
 function createSaveBar({ onSave }) {
   const bar = document.createElement("div");
@@ -100,6 +121,7 @@ export function createAddNotePage({ onBack, onSave }) {
     description: "",
     categoryId: null,
     isUrgent: false,
+    assigneeId: null,
   };
 
   const screen = document.createElement("div");
@@ -112,7 +134,7 @@ export function createAddNotePage({ onBack, onSave }) {
   const content = document.createElement("main");
   content.className = "app-content add-note__content";
 
-  // ترتیب باکس‌ها همان ترتیب بوم است؛ چک‌لیست، تاریخ و واگذاری در مراحل بعد اضافه می‌شوند.
+  // ترتیب باکس‌ها همان ترتیب بوم است؛ چک‌لیست و تاریخ و زمان در مراحل بعد اضافه می‌شوند.
   content.append(
     createFieldsCard({
       onTitleInput: (value) => {
@@ -132,6 +154,11 @@ export function createAddNotePage({ onBack, onSave }) {
     createPriorityBox({
       onUrgentChange: (isOn) => {
         draft.isUrgent = isOn;
+      },
+    }),
+    createAssignBox({
+      onAssigneeChange: (id) => {
+        draft.assigneeId = id;
       },
     }),
   );
