@@ -1,0 +1,104 @@
+/* checklist-box.css — باکس چک‌لیست (مقدارها از بوم، برد «افزودن یادداشت — چک‌لیست باز») */
+
+.checklist__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--color-divider-card);
+  font-size: var(--font-size-15);
+}
+
+.checklist__title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.checklist__description {
+  min-width: 0;
+  font-size: var(--font-size-13);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.checklist__remove {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.checklist__remove .icon {
+  --icon-size: 18px;
+}
+
+.checklist__remove svg {
+  stroke-width: 2.2;
+}
+
+/* ناحیه لمس را از ۳۲ تا ۴۴ بزرگ می‌کند بی‌آنکه ظاهر عوض شود */
+.checklist__remove::after {
+  content: "";
+  position: absolute;
+  inset: calc((32px - var(--tap-min)) / 2);
+}
+
+/* ---------- ردیف افزودن ---------- */
+.checklist__add {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: 10px;
+}
+
+.checklist__add .text-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist__add .checklist__description-input {
+  flex: none;
+  width: 84px;
+}
+
+.checklist__add-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-green);
+  color: var(--color-on-green);
+  cursor: pointer;
+}
+
+.checklist__add-button .icon {
+  --icon-size: 22px;
+}
+
+.checklist__add-button svg {
+  stroke-width: 2.4;
+}
+
+.checklist__hint {
+  margin-block-start: var(--space-2);
+}

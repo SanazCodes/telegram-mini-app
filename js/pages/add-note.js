@@ -1,9 +1,10 @@
 // add-note.js — صفحه «یادداشت جدید»
-// فعلاً: عنوان، توضیحات، دسته، تاریخ، اولویت، واگذاری و دکمه ذخیره.
+// فعلاً: عنوان، توضیحات، چک‌لیست، دسته، تاریخ و زمان، اولویت، واگذاری و دکمه ذخیره.
 import { createPageHeader } from "../components/page-header.js";
 import { createAccordion } from "../components/accordion.js";
 import { createCategoryPicker } from "../components/category-picker.js";
 import { createAssigneeList } from "../components/assignee-list.js";
+import { createChecklistBox } from "../components/checklist-box.js";
 import { createDateTimeBox } from "../components/date-time-box.js";
 import { createSwitch } from "../components/switch.js";
 import { categories } from "../data/categories.js";
@@ -120,6 +121,7 @@ export function createAddNotePage({ onBack, onSave }) {
   const draft = {
     title: "",
     description: "",
+    checklist: [], // آیتم‌ها: [{ title, description }]
     categoryId: null,
     dueDate: null, // به‌صورت «سال-ماه-روز» میلادی، مثل "۲۰۲۶-۱۲-۰۱"
     dueTime: null, // مثل "14:00"
@@ -140,7 +142,14 @@ export function createAddNotePage({ onBack, onSave }) {
   const content = document.createElement("main");
   content.className = "app-content add-note__content";
 
-  // باکس تاریخ و زمان در بوم ۱۶ پیکسل از باکس بالایی فاصله دارد
+  // در بوم، باکس‌های چک‌لیست و تاریخ و زمان ۱۶ پیکسل از باکس بالایی‌شان فاصله دارند
+  const checklistBox = createChecklistBox({
+    onChange: (items) => {
+      draft.checklist = items;
+    },
+  });
+  checklistBox.classList.add("add-note__gap-before");
+
   const dateTimeBox = createDateTimeBox({
     onChange: (values) => {
       Object.assign(draft, values); // مقدارهای تاریخ و ساعت و یادآور را در draft کپی می‌کند
@@ -148,7 +157,7 @@ export function createAddNotePage({ onBack, onSave }) {
   });
   dateTimeBox.classList.add("add-note__gap-before");
 
-  // ترتیب باکس‌ها همان ترتیب بوم است؛ چک‌لیست در مرحله بعد اضافه می‌شود.
+  // ترتیب باکس‌ها همان ترتیب بوم است.
   content.append(
     createFieldsCard({
       onTitleInput: (value) => {
@@ -159,6 +168,7 @@ export function createAddNotePage({ onBack, onSave }) {
         draft.description = value;
       },
     }),
+    checklistBox,
     createCategoryPicker({
       categories,
       onChange: (id) => {
