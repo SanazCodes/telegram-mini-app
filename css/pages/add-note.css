@@ -55,9 +55,7 @@
   font-size: var(--font-size-15);
 }
 
-.add-note__hint {
-  margin: 0;
-  font-size: var(--font-size-12);
-  line-height: 18px;
-  color: var(--color-text-secondary);
+/* فاصله ۱۶ پیکسلی بالای باکس تاریخ و زمان (در بوم) */
+.add-note__gap-before {
+  margin-block-start: var(--space-4);
 }

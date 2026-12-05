@@ -18,6 +18,12 @@
   border-style: dashed;
 }
 
+/* چیپ‌های هم‌عرض: هر کدام سهم برابری از ردیف می‌گیرند (در بوم: pl) */
+.chip--fill {
+  flex: 1;
+  padding-inline: 4px;
+}
+
 /* انتخاب‌شده: زمینه سبز پر؛ وضعیت فقط با رنگ حاشیه نیست */
 .chip.is-selected {
   background-color: var(--color-green);

@@ -1,9 +1,10 @@
 // add-note.js — صفحه «یادداشت جدید»
-// فعلاً: عنوان، توضیحات، دسته، اولویت، واگذاری و دکمه ذخیره.
+// فعلاً: عنوان، توضیحات، دسته، تاریخ، اولویت، واگذاری و دکمه ذخیره.
 import { createPageHeader } from "../components/page-header.js";
 import { createAccordion } from "../components/accordion.js";
 import { createCategoryPicker } from "../components/category-picker.js";
 import { createAssigneeList } from "../components/assignee-list.js";
+import { createDateTimeBox } from "../components/date-time-box.js";
 import { createSwitch } from "../components/switch.js";
 import { categories } from "../data/categories.js";
 import { friends } from "../data/friends.js";
@@ -58,7 +59,7 @@ function createPriorityBox({ onUrgentChange }) {
   row.append(label, urgentSwitch);
 
   const hint = document.createElement("p");
-  hint.className = "add-note__hint";
+  hint.className = "hint";
   hint.textContent = "یادداشت فوری بالای کارهای امروز می‌آید.";
 
   body.append(row, hint);
@@ -120,6 +121,7 @@ export function createAddNotePage({ onBack, onSave }) {
     title: "",
     description: "",
     categoryId: null,
+    dueDate: null, // به‌صورت «سال-ماه-روز» میلادی، مثل "۲۰۲۶-۱۲-۰۱"
     isUrgent: false,
     assigneeId: null,
   };
@@ -134,7 +136,15 @@ export function createAddNotePage({ onBack, onSave }) {
   const content = document.createElement("main");
   content.className = "app-content add-note__content";
 
-  // ترتیب باکس‌ها همان ترتیب بوم است؛ چک‌لیست و تاریخ و زمان در مراحل بعد اضافه می‌شوند.
+  // باکس تاریخ و زمان در بوم ۱۶ پیکسل از باکس بالایی فاصله دارد
+  const dateTimeBox = createDateTimeBox({
+    onChange: (iso) => {
+      draft.dueDate = iso;
+    },
+  });
+  dateTimeBox.classList.add("add-note__gap-before");
+
+  // ترتیب باکس‌ها همان ترتیب بوم است؛ چک‌لیست در مرحله بعد اضافه می‌شود.
   content.append(
     createFieldsCard({
       onTitleInput: (value) => {
@@ -151,6 +161,7 @@ export function createAddNotePage({ onBack, onSave }) {
         draft.categoryId = id;
       },
     }),
+    dateTimeBox,
     createPriorityBox({
       onUrgentChange: (isOn) => {
         draft.isUrgent = isOn;

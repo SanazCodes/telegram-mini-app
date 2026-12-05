@@ -1,0 +1,16 @@
+/* field.css — برچسب فیلد و متن راهنما (در بوم: fl و hn) */
+
+.field-label {
+  margin: 14px 0 6px; /* ۱۴ و ۶ از بوم است */
+  font-size: var(--font-size-13);
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--color-text-label);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-12);
+  line-height: 18px;
+  color: var(--color-text-secondary);
+}
