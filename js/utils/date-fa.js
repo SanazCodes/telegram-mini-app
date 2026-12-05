@@ -123,3 +123,14 @@ export function formatJalaliShort(date) {
   const { month, day } = toJalali(date);
   return `${formatFaNumber(day)} ${PERSIAN_MONTHS[month - 1]}`;
 }
+
+// ساعت «۱۴:۰۰» با ارقام فارسی و همیشه ۲۴ ساعته؛ ورودی مثل "14:00"
+const faTwoDigitsFormatter = new Intl.NumberFormat("fa-IR", {
+  minimumIntegerDigits: 2,
+  useGrouping: false,
+});
+
+export function formatFaTime(time) {
+  const [hours, minutes] = time.split(":").map(Number);
+  return `${faTwoDigitsFormatter.format(hours)}:${faTwoDigitsFormatter.format(minutes)}`;
+}

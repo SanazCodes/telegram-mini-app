@@ -39,3 +39,12 @@
   position: absolute;
   inset: calc((28px - var(--tap-min)) / 2) 0;
 }
+
+/* ردیف «برچسب + کلید» (در بوم: tr) */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-size: var(--font-size-15);
+}

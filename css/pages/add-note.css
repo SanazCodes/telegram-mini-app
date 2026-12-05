@@ -46,15 +46,6 @@
   background-color: var(--color-divider-card);
 }
 
-/* ردیف کلید «فوری» داخل باکس اولویت */
-.add-note__switch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  font-size: var(--font-size-15);
-}
-
 /* فاصله ۱۶ پیکسلی بالای باکس تاریخ و زمان (در بوم) */
 .add-note__gap-before {
   margin-block-start: var(--space-4);

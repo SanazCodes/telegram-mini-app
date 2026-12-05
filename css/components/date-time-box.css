@@ -8,3 +8,8 @@
 .date-time__guide {
   margin-block-start: var(--space-2);
 }
+
+/* ردیف کلید یادآور ۸ پیکسل از فیلد بالایش فاصله دارد (در بوم) */
+.date-time__reminder-row {
+  margin-block-start: var(--space-2);
+}

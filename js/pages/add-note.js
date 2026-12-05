@@ -40,7 +40,7 @@ function createFieldsCard({ onTitleInput, onDescriptionInput }) {
 // باکس اولویت: کلید «فوری» + راهنما
 function createPriorityBox({ onUrgentChange }) {
   const row = document.createElement("div");
-  row.className = "add-note__switch-row";
+  row.className = "switch-row";
 
   const label = document.createElement("span");
   label.textContent = "فوری";
@@ -122,6 +122,10 @@ export function createAddNotePage({ onBack, onSave }) {
     description: "",
     categoryId: null,
     dueDate: null, // به‌صورت «سال-ماه-روز» میلادی، مثل "۲۰۲۶-۱۲-۰۱"
+    dueTime: null, // مثل "14:00"
+    reminderEnabled: false,
+    reminderDate: null,
+    reminderTime: null,
     isUrgent: false,
     assigneeId: null,
   };
@@ -138,8 +142,8 @@ export function createAddNotePage({ onBack, onSave }) {
 
   // باکس تاریخ و زمان در بوم ۱۶ پیکسل از باکس بالایی فاصله دارد
   const dateTimeBox = createDateTimeBox({
-    onChange: (iso) => {
-      draft.dueDate = iso;
+    onChange: (values) => {
+      Object.assign(draft, values); // مقدارهای تاریخ و ساعت و یادآور را در draft کپی می‌کند
     },
   });
   dateTimeBox.classList.add("add-note__gap-before");

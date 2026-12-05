@@ -1,0 +1,49 @@
+/* picker-field.css — فیلد انتخاب‌گر تاریخ و ساعت (در بوم: in) */
+
+.picker-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-field);
+  background-color: var(--color-card);
+  font-size: var(--font-size-15);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.picker-field .icon {
+  color: var(--color-green);
+}
+
+.picker-field svg {
+  stroke-width: 2.2;
+}
+
+/* وقتی هنوز چیزی انتخاب نشده، متن راهنما کم‌رنگ است */
+.picker-field__value--empty {
+  color: var(--color-text-hint);
+}
+
+/* ورودی ساعت خود دستگاه: نامرئی، روی کل کادر */
+.picker-field__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  font-size: 16px; /* زیر ۱۶، iOS هنگام فوکوس صفحه را بزرگ می‌کند */
+  cursor: pointer;
+}
+
+/* چون خود ورودی ساعت نامرئی است، حلقه فوکوس را روی کادر نشان می‌دهیم */
+.picker-field--time:focus-within {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}

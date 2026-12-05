@@ -1,11 +1,14 @@
 // date-time-box.js — باکس «تاریخ و زمان»
-// فعلاً فقط بخش تاریخ انجام: امروز | فردا | انتخاب تاریخ. ساعت و یادآور در مرحله بعد می‌آیند.
+// تاریخ انجام (امروز | فردا | انتخاب تاریخ)، ساعت انجام، و یادآور (کلید + تاریخ و ساعت).
 
 import { createAccordion } from "./accordion.js";
 import { createChip, setChipSelected } from "./chip.js";
 import { openCalendarDialog } from "./calendar-dialog.js";
+import { createDateField, createTimeField } from "./picker-field.js";
+import { createSwitch } from "./switch.js";
 import {
   addDays,
+  formatFaTime,
   formatJalaliShort,
   fromIsoDate,
   toIsoDate,
@@ -22,12 +25,28 @@ const GUIDE_TEXTS = {
 const getTodayIso = () => toIsoDate(new Date());
 const getTomorrowIso = () => toIsoDate(addDays(new Date(), 1));
 
-// onChange(iso یا null) با هر تغییر تاریخ؛ iso مثل "۲۰۲۶-۱۲-۰۱"
+// onChange(مقدارها) با هر تغییر صدا زده می‌شود. مقدارها:
+// { dueDate, dueTime, reminderEnabled, reminderDate, reminderTime }
+// تاریخ‌ها مثل "۲۰۲۶-۱۲-۰۱" و ساعت‌ها مثل "14:00"؛ مقدار خالی null است.
 export function createDateTimeBox({ onChange }) {
-  let dueIso = null; // تاریخ انجام؛ null یعنی بدون تاریخ
+  const state = {
+    dueDate: null,
+    dueTime: null,
+    reminderEnabled: false,
+    reminderDate: null,
+    reminderTime: null,
+  };
+
+  // تغییر توسط کاربر: ظاهر را به‌روز می‌کنیم و به بیرون خبر می‌دهیم
+  function update(changes) {
+    Object.assign(state, changes);
+    render();
+    onChange?.({ ...state });
+  }
 
   const body = document.createElement("div");
 
+  // ---------- تاریخ انجام ----------
   const dateLabel = document.createElement("p");
   dateLabel.className = "field-label";
   dateLabel.textContent = "تاریخ انجام";
@@ -40,14 +59,19 @@ export function createDateTimeBox({ onChange }) {
   const todayChip = createChip({
     label: "امروز",
     fill: true,
-    onClick: () => setDate(dueIso === getTodayIso() ? null : getTodayIso()),
+    onClick: () =>
+      update({
+        dueDate: state.dueDate === getTodayIso() ? null : getTodayIso(),
+      }),
   });
 
   const tomorrowChip = createChip({
     label: "فردا",
     fill: true,
     onClick: () =>
-      setDate(dueIso === getTomorrowIso() ? null : getTomorrowIso()),
+      update({
+        dueDate: state.dueDate === getTomorrowIso() ? null : getTomorrowIso(),
+      }),
   });
 
   const customChip = createChip({
@@ -55,8 +79,8 @@ export function createDateTimeBox({ onChange }) {
     fill: true,
     onClick: () =>
       openCalendarDialog({
-        selectedIso: dueIso,
-        onConfirm: (iso) => setDate(iso),
+        selectedIso: state.dueDate,
+        onConfirm: (iso) => update({ dueDate: iso }),
       }),
   });
   customChip.setAttribute("aria-haspopup", "dialog");
@@ -66,7 +90,47 @@ export function createDateTimeBox({ onChange }) {
   const guide = document.createElement("p");
   guide.className = "hint date-time__guide";
 
-  body.append(dateLabel, chipRow, guide);
+  // ---------- ساعت انجام ----------
+  const dueTimeField = createTimeField({
+    label: "ساعت انجام",
+    onChange: (time) => update({ dueTime: time }),
+  });
+
+  // ---------- یادآور ----------
+  const reminderRow = document.createElement("div");
+  reminderRow.className = "switch-row date-time__reminder-row";
+
+  const reminderLabel = document.createElement("span");
+  reminderLabel.textContent = "یادآور";
+
+  const reminderSwitch = createSwitch({
+    label: "یادآور",
+    onChange: (isOn) => update({ reminderEnabled: isOn }),
+  });
+
+  reminderRow.append(reminderLabel, reminderSwitch);
+
+  const reminderFields = document.createElement("div");
+  reminderFields.hidden = true; // تاریخ و ساعت یادآور فقط با روشن‌شدن کلید دیده می‌شوند
+  reminderFields.append(
+    createDateField({
+      label: "تاریخ یادآور",
+      onChange: (iso) => update({ reminderDate: iso }),
+    }).element,
+    createTimeField({
+      label: "ساعت یادآور",
+      onChange: (time) => update({ reminderTime: time }),
+    }).element,
+  );
+
+  body.append(
+    dateLabel,
+    chipRow,
+    guide,
+    dueTimeField.element,
+    reminderRow,
+    reminderFields,
+  );
 
   const box = createAccordion({
     iconName: "calendar",
@@ -74,43 +138,38 @@ export function createDateTimeBox({ onChange }) {
     body,
   });
 
-  // فقط ظاهر را از روی dueIso می‌سازد (بدون خبر دادن به بیرون)
+  // فقط ظاهر را از روی state می‌سازد (بدون خبر دادن به بیرون)
   function render() {
     const todayIso = getTodayIso();
-    const isToday = dueIso === todayIso;
-    const isTomorrow = dueIso === getTomorrowIso();
-    const isCustom = dueIso !== null && !isToday && !isTomorrow;
+    const isToday = state.dueDate === todayIso;
+    const isTomorrow = state.dueDate === getTomorrowIso();
+    const isCustom = state.dueDate !== null && !isToday && !isTomorrow;
 
     setChipSelected(todayChip, isToday);
     setChipSelected(tomorrowChip, isTomorrow);
 
     // چیپ سوم با تاریخ انتخاب‌شده، خودش را نشان می‌دهد
+    const customLabel = isCustom
+      ? formatJalaliShort(fromIsoDate(state.dueDate))
+      : null;
     customChip.classList.toggle("is-selected", isCustom);
-    customChip.textContent = isCustom
-      ? formatJalaliShort(fromIsoDate(dueIso))
-      : "انتخاب تاریخ";
+    customChip.textContent = customLabel ?? "انتخاب تاریخ";
 
     let kind = "none";
-    if (dueIso !== null) {
+    if (state.dueDate !== null) {
       if (isToday) kind = "today";
-      else if (dueIso > todayIso)
+      else if (state.dueDate > todayIso)
         kind = "future"; // قالب «سال-ماه-روز» را می‌شود با > مقایسه کرد
       else kind = "past";
     }
     guide.textContent = GUIDE_TEXTS[kind];
 
-    // خلاصه کنار عنوان باکس، فقط وقتی بسته است دیده می‌شود
-    if (isToday) box.setSummary("امروز");
-    else if (isTomorrow) box.setSummary("فردا");
-    else if (isCustom) box.setSummary(formatJalaliShort(fromIsoDate(dueIso)));
-    else box.setSummary("");
-  }
+    reminderFields.hidden = !state.reminderEnabled;
 
-  // تغییر توسط کاربر: ذخیره، ظاهر، و خبر به بیرون
-  function setDate(iso) {
-    dueIso = iso;
-    render();
-    onChange?.(dueIso);
+    // خلاصه کنار عنوان باکس (فقط تاریخ و ساعت انجام)، مثل «فردا · ۱۴:۰۰»
+    const dateText = isToday ? "امروز" : isTomorrow ? "فردا" : customLabel;
+    const timeText = state.dueTime ? formatFaTime(state.dueTime) : null;
+    box.setSummary([dateText, timeText].filter(Boolean).join(" · "));
   }
 
   render(); // فقط ظاهر اولیه؛ به بیرون خبر نمی‌دهیم
