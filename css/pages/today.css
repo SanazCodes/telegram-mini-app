@@ -1,0 +1,75 @@
+/* today.css — صفحه امروز (مقدارها از بوم، برد «امروز») */
+
+.today__content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* در ستون اسکرول‌شونده، بخش‌ها نباید کوچک شوند؛ اگر جا کم باشد صفحه اسکرول می‌شود */
+.today__content > * {
+  flex-shrink: 0;
+}
+
+.today__content > .today__empty {
+  flex-shrink: 1;
+}
+
+/* ---------- نوار پیشرفت ---------- */
+.today__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) var(--space-5) 0;
+}
+
+.today__bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background-color: var(--color-progress-track);
+  overflow: hidden;
+}
+
+.today__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background-color: var(--color-green-fill);
+}
+
+.today__progress-text {
+  font-size: var(--font-size-13);
+  font-weight: 700;
+  color: var(--color-text-label);
+}
+
+/* ---------- فهرست گروه‌ها ---------- */
+.today__list {
+  padding: 0 var(--space-4) var(--space-5);
+}
+
+/* ---------- حالت خالی (در بوم نیست؛ طراحی از ما) ---------- */
+.today__empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-5) 64px;
+  text-align: center;
+}
+
+.today__empty-title {
+  margin: 0;
+  font-size: var(--font-size-20);
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.today__empty-hint {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-15);
+  line-height: 24px;
+  color: var(--color-text-secondary);
+}

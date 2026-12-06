@@ -1,0 +1,178 @@
+/* note-row.css — ردیف یادداشت در صفحه امروز (مقدارها از بوم، برد «امروز») */
+
+.note-row {
+  display: flex;
+  align-items: stretch;
+  margin-block-end: 6px;
+}
+
+/* ---------- ستون ساعت ---------- */
+.note-row__time {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 44px;
+  padding-inline-start: var(--space-1);
+  font-size: var(--font-size-14);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ---------- ستون خط زمانی: نقطه و خط‌چین ---------- */
+.note-row__timeline {
+  position: relative;
+  flex: none;
+  width: 16px;
+}
+
+.note-row__timeline i {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background-color: var(--color-green-fill);
+}
+
+.note-row__line {
+  position: absolute;
+  left: 7px;
+  width: 0;
+  border-left: 2px dotted var(--color-green-fill);
+}
+
+.note-row__line--up {
+  top: 0;
+  bottom: 50%;
+}
+
+/* خط پایین تا وسط فاصله ردیف بعدی ادامه می‌یابد (۶ پیکسل) */
+.note-row__line--down {
+  top: 50%;
+  bottom: -6px;
+}
+
+/* ---------- کارت ---------- */
+.note-row__card {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-card);
+}
+
+.note-row__card.is-urgent {
+  background-color: var(--color-urgent-bg);
+}
+
+/* تیک‌خورده بعد از فوری می‌آید تا اگر هر دو بود، سبز غالب باشد */
+.note-row__card.is-done {
+  background-color: var(--color-green-bg-done);
+}
+
+/* ---------- دایره تیک ---------- */
+.note-row__check {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--color-green-fill);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-on-green);
+  cursor: pointer;
+}
+
+/* ناحیه لمس ۴۴×۴۴ (دایره ۲۲ + ۱۱ از هر طرف) */
+.note-row__check::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+}
+
+.is-urgent .note-row__check {
+  border-color: var(--color-urgent);
+}
+
+.note-row__check[aria-pressed="true"] {
+  border-color: var(--color-green-fill);
+  background-color: var(--color-green-fill);
+}
+
+.note-row__check .icon {
+  --icon-size: 14px;
+  display: none;
+}
+
+.note-row__check[aria-pressed="true"] .icon {
+  display: inline-flex;
+}
+
+.note-row__check svg {
+  stroke-width: 3.2;
+}
+
+/* ---------- عنوان ---------- */
+.note-row__name {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--font-size-15);
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.note-row__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-row__person {
+  --icon-size: 20px;
+  color: var(--color-green);
+}
+
+/* ---------- منوی سه‌نقطه ---------- */
+.note-row__menu {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-green);
+  cursor: pointer;
+}
+
+.note-row__menu .icon {
+  --icon-size: 22px;
+}
+
+/* ناحیه لمس ۴۴×۴۴ (۲۸ + ۸ از هر طرف) */
+.note-row__menu::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}

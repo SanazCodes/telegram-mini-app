@@ -1,0 +1,20 @@
+/* group-label.css — عنوان گروه (در بوم: gl) */
+
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 14px var(--space-1) var(--space-2);
+  font-size: var(--font-size-17);
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.group-label--urgent {
+  color: var(--color-urgent);
+}
+
+.group-label .icon {
+  --icon-size: 24px;
+}
