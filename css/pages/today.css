@@ -10,7 +10,11 @@
   flex-shrink: 0;
 }
 
-.today__content > .today__empty {
+/* بدنه: جایی که حالت‌ها (بارگذاری، خطا، خالی، فهرست) عوض می‌شوند */
+.today__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   flex-shrink: 1;
 }
 
@@ -48,28 +52,14 @@
   padding: 0 var(--space-4) var(--space-5);
 }
 
-/* ---------- حالت خالی (در بوم نیست؛ طراحی از ما) ---------- */
-.today__empty {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-5) var(--space-5) 64px;
-  text-align: center;
+/* ---------- حالت بارگذاری: چند کارت خاکستری کم‌رنگ (در بوم نیست؛ طراحی از ما) ---------- */
+.today__skeleton {
+  padding: var(--space-5) var(--space-4);
 }
 
-.today__empty-title {
-  margin: 0;
-  font-size: var(--font-size-20);
-  line-height: 30px;
-  font-weight: 700;
-  color: var(--color-green);
-}
-
-.today__empty-hint {
-  margin: var(--space-1) 0 0;
-  font-size: var(--font-size-15);
-  line-height: 24px;
-  color: var(--color-text-secondary);
+.today__skeleton-row {
+  height: 40px;
+  margin-block-end: 6px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-divider-card);
 }

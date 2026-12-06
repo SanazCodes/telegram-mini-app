@@ -1,0 +1,34 @@
+/* state-message.css — پیام وسط صفحه: حالت خالی و خطا (در بوم نیست؛ طراحی از ما) */
+
+.state-message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-5) 64px;
+  text-align: center;
+}
+
+.state-message__title {
+  margin: 0;
+  font-size: var(--font-size-20);
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.state-message--neutral .state-message__title {
+  color: var(--color-text);
+}
+
+.state-message__hint {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-15);
+  line-height: 24px;
+  color: var(--color-text-secondary);
+}
+
+.state-message__action {
+  margin-block-start: var(--space-5);
+}

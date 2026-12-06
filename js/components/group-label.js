@@ -2,15 +2,16 @@
 
 import { createIcon } from "./icon.js";
 
-// urgent: رنگ قرمز و آیکون آدمک دونده کنار عنوان
+// urgent: رنگ قرمز و آیکون آدمک دونده سمت راستِ متن
 export function createGroupLabel({ text, urgent = false }) {
   const label = document.createElement("h2");
   label.className = "group-label";
-  label.append(document.createTextNode(text));
 
   if (urgent) {
     label.classList.add("group-label--urgent");
-    label.append(createIcon("urgent"));
+    label.append(createIcon("urgent")); // اول می‌آید، پس در صفحه راست‌چین سمت راست متن است
   }
+
+  label.append(document.createTextNode(text));
   return label;
 }

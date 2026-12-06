@@ -3,7 +3,8 @@ import { createHeader } from "../components/header.js";
 import { createBottomNav } from "../components/bottom-nav.js";
 import { createGroupLabel } from "../components/group-label.js";
 import { createNoteRow } from "../components/note-row.js";
-import { getNotes, toggleNoteDone } from "../data/notes.js";
+import { createStateMessage } from "../components/state-message.js";
+import { getNotes, loadNotes, toggleNoteDone } from "../data/notes.js";
 import { getTodayView } from "../logic/today.js";
 import { formatFaNumber, formatTodayFa } from "../utils/date-fa.js";
 
@@ -37,20 +38,22 @@ function createProgress() {
   };
 }
 
-// حالت خالی (در بوم نیست؛ متن‌ها از مشخصات)
-function createEmptyState() {
+// حالت بارگذاری: چهار کارت خاکستری کم‌رنگ + متن پنهان برای صفحه‌خوان
+function createLoadingState() {
   const box = document.createElement("div");
-  box.className = "today__empty";
+  box.className = "today__skeleton";
 
-  const title = document.createElement("p");
-  title.className = "today__empty-title";
-  title.textContent = "امروز کاری نداری!";
+  const status = document.createElement("p");
+  status.className = "visually-hidden";
+  status.setAttribute("role", "status");
+  status.textContent = "در حال بارگذاری…";
+  box.append(status);
 
-  const hint = document.createElement("p");
-  hint.className = "today__empty-hint";
-  hint.textContent = "برای امروز چه برنامه‌ای داری؟";
-
-  box.append(title, hint);
+  for (let i = 0; i < 4; i++) {
+    const row = document.createElement("div");
+    row.className = "today__skeleton-row";
+    box.append(row);
+  }
   return box;
 }
 
@@ -63,15 +66,48 @@ export function createTodayPage({ onAdd }) {
   content.className = "app-content today__content";
 
   // سربرگ داخل بخش اسکرول‌شونده است: با اسکرول، همراه محتوا بالا می‌رود (تصمیم طراح)
+  const body = document.createElement("div");
+  body.className = "today__body";
   content.append(
     createHeader({ title: "کارهای امروز", dateText: formatTodayFa() }),
+    body,
   );
 
-  const view = getTodayView(getNotes());
+  // ---------- حالت‌ها: هر کدام کل بدنه را عوض می‌کند ----------
+  function showLoading() {
+    content.setAttribute("aria-busy", "true");
+    body.replaceChildren(createLoadingState());
+  }
 
-  if (view.progress.total === 0) {
-    content.append(createEmptyState());
-  } else {
+  function showError() {
+    content.setAttribute("aria-busy", "false");
+    body.replaceChildren(
+      createStateMessage({
+        title: "نتوانستیم یادداشت‌ها را بارگذاری کنیم.",
+        hint: "اتصال اینترنت را بررسی کن و دوباره تلاش کن.",
+        tone: "neutral",
+        alert: true,
+        actionLabel: "تلاش دوباره",
+        onAction: load,
+      }),
+    );
+  }
+
+  function showNotes() {
+    content.setAttribute("aria-busy", "false");
+    const view = getTodayView(getNotes());
+
+    if (view.progress.total === 0) {
+      // حالت خالی (در بوم نیست؛ متن‌ها از مشخصات)
+      body.replaceChildren(
+        createStateMessage({
+          title: "امروز کاری نداری!",
+          hint: "برای امروز چه برنامه‌ای داری؟",
+        }),
+      );
+      return;
+    }
+
     const progress = createProgress();
     progress.update(view.progress);
 
@@ -130,8 +166,21 @@ export function createTodayPage({ onAdd }) {
       withTimeline: false,
     });
 
-    content.append(progress.element, list);
+    body.replaceChildren(progress.element, list);
   }
+
+  // خواندن یادداشت‌ها: اول بارگذاری، بعد فهرست یا خطا
+  async function load() {
+    showLoading();
+    try {
+      await loadNotes();
+      showNotes();
+    } catch {
+      showError();
+    }
+  }
+
+  load();
 
   screen.append(content, createBottomNav({ active: "today", onAdd }));
   return screen;

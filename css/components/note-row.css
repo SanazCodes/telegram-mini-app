@@ -120,6 +120,12 @@
   display: inline-flex;
 }
 
+/* تیک همیشه سفید و ضخیم است (stroke را مستقیم می‌گذاریم تا به رنگ ارث‌برده وابسته نباشد) */
+.note-row__check svg,
+.note-row__check svg * {
+  stroke: var(--color-on-green);
+}
+
 .note-row__check svg {
   stroke-width: 3.2;
 }

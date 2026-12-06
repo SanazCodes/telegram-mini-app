@@ -21,6 +21,11 @@ function compareByTime(a, b) {
   return a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0;
 }
 
+// جدیدترین اول (برای گروه «هر وقت شد»)
+function compareNewestFirst(a, b) {
+  return a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0;
+}
+
 // ساعت‌دارها اول (بر اساس ساعت)، بعد بدون ساعت‌ها (بر اساس زمان ساخت)
 function compareTimedFirst(a, b) {
   if ((a.dueTime === null) !== (b.dueTime === null))
@@ -40,7 +45,7 @@ export function getTodayView(notes, now = new Date()) {
       .sort(compareByTime),
     anytime: shown
       .filter((note) => !note.isUrgent && note.dueTime === null)
-      .sort(compareByTime),
+      .sort(compareNewestFirst),
     // شمارنده: همه یادداشت‌های امروز، شامل تیک‌خورده‌ها
     progress: {
       done: shown.filter((note) => note.isDone).length,

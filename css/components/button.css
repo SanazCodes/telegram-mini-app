@@ -1,0 +1,13 @@
+/* button.css — دکمه کادردار (دکمه اصلی در action-bar.css است) */
+
+.secondary-button {
+  min-height: 48px;
+  padding-inline: var(--space-5);
+  border: 1.5px solid var(--color-green-fill);
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-green);
+  font-size: var(--font-size-15);
+  font-weight: 700;
+  cursor: pointer;
+}

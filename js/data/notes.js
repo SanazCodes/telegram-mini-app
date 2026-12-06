@@ -3,12 +3,13 @@
 
 import { addDays, toIsoDate } from "../utils/date-fa.js";
 
-// "mock": چند یادداشت آزمایشی؛ "empty": انبار خالی (برای دیدن حالت خالی صفحه امروز)
+// فقط برای دیدن حالت‌های صفحه امروز در زمان ساخت:
+// "mock": چند یادداشت آزمایشی | "empty": انبار خالی | "loading": بارگذاری که تمام نمی‌شود | "error": بارگذاری ناموفق
 const SEED_MODE = "mock";
 
 export const CURRENT_USER_ID = "me";
 
-let notes = SEED_MODE === "mock" ? createMockNotes() : [];
+let notes = SEED_MODE === "empty" ? [] : createMockNotes();
 
 // ---------- داده آزمایشی ----------
 // تاریخ‌ها نسبت به «امروز» ساخته می‌شوند تا صفحه امروز همیشه پر باشد.
@@ -116,6 +117,14 @@ function createMockNotes() {
 
 export function getNotes() {
   return [...notes];
+}
+
+// خواندن همه یادداشت‌ها به‌صورت «وعده» (Promise)؛ وقتی سرور بیاید، خواندن زمان می‌برد و ممکن است خطا بدهد.
+// صفحه‌ها از همین ساخته می‌شوند تا حالت بارگذاری و خطا از اول جا داشته باشند.
+export async function loadNotes() {
+  if (SEED_MODE === "loading") await new Promise(() => {}); // هرگز تمام نمی‌شود
+  if (SEED_MODE === "error") throw new Error("load failed");
+  return getNotes();
 }
 
 // تیک می‌زند یا برمی‌دارد و یادداشت به‌روز را برمی‌گرداند
