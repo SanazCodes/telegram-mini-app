@@ -4,6 +4,7 @@
 import { createAccordion } from "./accordion.js";
 import { createIcon } from "./icon.js";
 import { formatFaNumber } from "../utils/date-fa.js";
+import { NOTE_LIMITS } from "../data/notes.js";
 
 // onChange(فهرست آیتم‌ها) با هر تغییر؛ فهرست مثل [{ title, description }, ...] به همان ترتیب
 export function createChecklistBox({ onChange }) {
@@ -24,12 +25,14 @@ export function createChecklistBox({ onChange }) {
   titleInput.className = "text-field";
   titleInput.placeholder = "آیتم جدید...";
   titleInput.setAttribute("aria-label", "عنوان آیتم");
+  titleInput.maxLength = NOTE_LIMITS.itemTitle;
 
   const descriptionInput = document.createElement("input");
   descriptionInput.type = "text";
   descriptionInput.className = "text-field checklist__description-input";
   descriptionInput.placeholder = "توضیحات";
   descriptionInput.setAttribute("aria-label", "توضیحات (اختیاری)");
+  descriptionInput.maxLength = NOTE_LIMITS.itemDescription;
 
   const addButton = document.createElement("button");
   addButton.type = "button";
@@ -146,7 +149,12 @@ export function createChecklistBox({ onChange }) {
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter((line) => line !== "");
-    addItems(lines.map((title) => ({ title, description: "" })));
+    addItems(
+      lines.map((line) => ({
+        title: Array.from(line).slice(0, NOTE_LIMITS.itemTitle).join(""),
+        description: "",
+      })),
+    );
   });
 
   render(); // فقط ظاهر اولیه؛ به بیرون خبر نمی‌دهیم

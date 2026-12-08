@@ -24,3 +24,13 @@
   background-color: var(--color-switch-off);
   cursor: not-allowed;
 }
+
+/* پیام خطای ذخیره بالای دکمه (در بوم نیست؛ طراحی از ما) */
+.action-bar__error {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-13);
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--color-urgent);
+  text-align: center;
+}

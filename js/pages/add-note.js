@@ -8,6 +8,7 @@ import { createChecklistBox } from "../components/checklist-box.js";
 import { createDateTimeBox } from "../components/date-time-box.js";
 import { createSwitch } from "../components/switch.js";
 import { categories } from "../data/categories.js";
+import { NOTE_LIMITS } from "../data/notes.js";
 import { friends } from "../data/friends.js";
 
 // کارت عنوان و توضیحات
@@ -20,6 +21,7 @@ function createFieldsCard({ onTitleInput, onDescriptionInput }) {
   titleInput.className = "add-note__title";
   titleInput.placeholder = "عنوان یادداشت";
   titleInput.setAttribute("aria-label", "عنوان یادداشت");
+  titleInput.maxLength = NOTE_LIMITS.title;
   titleInput.addEventListener("input", () => onTitleInput(titleInput.value));
 
   const divider = document.createElement("div");
@@ -30,6 +32,7 @@ function createFieldsCard({ onTitleInput, onDescriptionInput }) {
   descriptionInput.className = "add-note__description";
   descriptionInput.placeholder = "چی می‌خوای یادداشت کنی؟";
   descriptionInput.setAttribute("aria-label", "توضیحات");
+  descriptionInput.maxLength = NOTE_LIMITS.description;
   descriptionInput.addEventListener("input", () =>
     onDescriptionInput(descriptionInput.value),
   );
@@ -93,10 +96,16 @@ function createAssignBox({ onAssigneeChange }) {
   return assign.element;
 }
 
-// نوار پایین با دکمه ذخیره
+// نوار پایین با دکمه ذخیره (و پیام خطای ذخیره)
 function createSaveBar({ onSave }) {
   const bar = document.createElement("div");
   bar.className = "action-bar";
+
+  // پیام خطا بالای دکمه؛ role="alert" یعنی صفحه‌خوان‌ها بلافاصله آن را می‌خوانند
+  const error = document.createElement("p");
+  error.className = "action-bar__error";
+  error.setAttribute("role", "alert");
+  error.hidden = true;
 
   const button = document.createElement("button");
   button.type = "button";
@@ -105,19 +114,27 @@ function createSaveBar({ onSave }) {
   button.disabled = true; // عنوان الزامی است؛ تا پر نشود ذخیره غیرفعال می‌ماند
   button.addEventListener("click", () => onSave());
 
-  bar.append(button);
+  bar.append(error, button);
 
   return {
     element: bar,
     setEnabled(enabled) {
       button.disabled = !enabled;
     },
+    showError(text) {
+      error.textContent = text;
+      error.hidden = false;
+    },
+    clearError() {
+      error.hidden = true;
+    },
   };
 }
 
 // onBack و onSave را app.js می‌دهد؛ صفحه نمی‌داند بعد از آن‌ها به کجا می‌رویم.
+// onSave اگر خطا بدهد، یعنی ذخیره نشده.
 export function createAddNotePage({ onBack, onSave }) {
-  // هر چه کاربر وارد می‌کند اینجا جمع می‌شود (برای ذخیره بعداً)
+  // هر چه کاربر وارد می‌کند اینجا جمع می‌شود
   const draft = {
     title: "",
     description: "",
@@ -137,7 +154,27 @@ export function createAddNotePage({ onBack, onSave }) {
 
   const header = createPageHeader({ title: "یادداشت جدید", onBack });
 
-  const saveBar = createSaveBar({ onSave: () => onSave?.({ ...draft }) });
+  const saveBar = createSaveBar({ onSave: handleSave });
+
+  // با چند لمس پشت‌سرهم فقط یک بار ذخیره می‌شود
+  let isSaving = false;
+
+  function handleSave() {
+    if (isSaving) return;
+    isSaving = true;
+    saveBar.setEnabled(false);
+    saveBar.clearError();
+
+    try {
+      onSave?.({ ...draft });
+    } catch {
+      // ذخیره نشد: همین‌جا می‌مانیم و چیزهایی که کاربر نوشته پاک نمی‌شود.
+      // متن خطای مرورگر را نمایش یا لاگ نمی‌کنیم، چون ممکن است بخشی از یادداشت در آن باشد.
+      saveBar.showError("ذخیره نشد. دوباره تلاش کن.");
+      isSaving = false;
+      saveBar.setEnabled(draft.title.trim() !== "");
+    }
+  }
 
   const content = document.createElement("main");
   content.className = "app-content add-note__content";
