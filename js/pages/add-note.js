@@ -7,9 +7,11 @@ import { createAssigneeList } from "../components/assignee-list.js";
 import { createChecklistBox } from "../components/checklist-box.js";
 import { createDateTimeBox } from "../components/date-time-box.js";
 import { createSwitch } from "../components/switch.js";
+import { openConfirmDialog } from "../components/confirm-dialog.js";
 import { categories } from "../data/categories.js";
 import { NOTE_LIMITS } from "../data/notes.js";
 import { friends } from "../data/friends.js";
+import { checkReminder } from "../logic/reminder.js";
 
 // کارت عنوان و توضیحات
 function createFieldsCard({ onTitleInput, onDescriptionInput }) {
@@ -131,6 +133,12 @@ function createSaveBar({ onSave }) {
   };
 }
 
+// پیام‌های اعتبارسنجی یادآور (در مشخصات نیست؛ متن‌ها از ما)
+const REMINDER_MESSAGES = {
+  missing: "برای یادآور، هم تاریخ و هم ساعت لازم است.",
+  past: "زمان یادآور گذشته است. زمانی در آینده انتخاب کن.",
+};
+
 // onBack و onSave را app.js می‌دهد؛ صفحه نمی‌داند بعد از آن‌ها به کجا می‌رویم.
 // onSave اگر خطا بدهد، یعنی ذخیره نشده.
 export function createAddNotePage({ onBack, onSave }) {
@@ -149,31 +157,76 @@ export function createAddNotePage({ onBack, onSave }) {
     assigneeId: null,
   };
 
+  // عکسی از حالت اول؛ با آن می‌فهمیم کاربر چیزی را عوض کرده یا نه
+  const initialSnapshot = JSON.stringify(draft);
+  const hasChanges = () => JSON.stringify(draft) !== initialSnapshot;
+
   const screen = document.createElement("div");
   screen.className = "screen";
 
-  const header = createPageHeader({ title: "یادداشت جدید", onBack });
+  const header = createPageHeader({
+    title: "یادداشت جدید",
+    onBack: handleBack,
+  });
 
   const saveBar = createSaveBar({ onSave: handleSave });
 
-  // با چند لمس پشت‌سرهم فقط یک بار ذخیره می‌شود
-  let isSaving = false;
+  // جلوی ثبت تکراری با چند لمس و باز شدن چند پنجره پشت‌سرهم را می‌گیرد
+  let isBusy = false;
 
-  function handleSave() {
-    if (isSaving) return;
-    isSaving = true;
-    saveBar.setEnabled(false);
+  async function handleSave() {
+    if (isBusy) return;
+    isBusy = true;
     saveBar.clearError();
 
+    // اعتبارسنجی یادآور: ناقص یا گذشته ذخیره نمی‌شود، «بعد از موعد» با تأیید ذخیره می‌شود
+    const reminderCheck = checkReminder(draft);
+    if (reminderCheck === "missing" || reminderCheck === "past") {
+      dateTimeBox.showReminderError(REMINDER_MESSAGES[reminderCheck]);
+      isBusy = false;
+      return;
+    }
+    if (reminderCheck === "after-due") {
+      const keep = await openConfirmDialog({
+        title: "یادآور بعد از موعد است",
+        message:
+          "زمان یادآور بعد از موعد انجام یادداشت است. با همین زمان ذخیره شود؟",
+        confirmLabel: "ذخیره",
+        cancelLabel: "تغییر زمان",
+      });
+      if (!keep) {
+        isBusy = false;
+        return;
+      }
+    }
+
+    saveBar.setEnabled(false);
     try {
       onSave?.({ ...draft });
     } catch {
       // ذخیره نشد: همین‌جا می‌مانیم و چیزهایی که کاربر نوشته پاک نمی‌شود.
       // متن خطای مرورگر را نمایش یا لاگ نمی‌کنیم، چون ممکن است بخشی از یادداشت در آن باشد.
       saveBar.showError("ذخیره نشد. دوباره تلاش کن.");
-      isSaving = false;
+      isBusy = false;
       saveBar.setEnabled(draft.title.trim() !== "");
     }
+  }
+
+  // بازگشت: اگر چیزی عوض شده، اول تأیید می‌گیریم
+  async function handleBack() {
+    if (isBusy) return;
+    if (hasChanges()) {
+      isBusy = true;
+      const leave = await openConfirmDialog({
+        title: "خروج بدون ذخیره؟",
+        message: "تغییراتی که ذخیره نکرده‌ای از بین می‌رود.",
+        confirmLabel: "خروج",
+        cancelLabel: "ماندن",
+      });
+      isBusy = false;
+      if (!leave) return;
+    }
+    onBack?.();
   }
 
   const content = document.createElement("main");
@@ -192,7 +245,7 @@ export function createAddNotePage({ onBack, onSave }) {
       Object.assign(draft, values); // مقدارهای تاریخ و ساعت و یادآور را در draft کپی می‌کند
     },
   });
-  dateTimeBox.classList.add("add-note__gap-before");
+  dateTimeBox.element.classList.add("add-note__gap-before");
 
   // ترتیب باکس‌ها همان ترتیب بوم است.
   content.append(
@@ -212,7 +265,7 @@ export function createAddNotePage({ onBack, onSave }) {
         draft.categoryId = id;
       },
     }),
-    dateTimeBox,
+    dateTimeBox.element,
     createPriorityBox({
       onUrgentChange: (isOn) => {
         draft.isUrgent = isOn;

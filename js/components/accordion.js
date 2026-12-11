@@ -42,16 +42,23 @@ export function createAccordion({ iconName, title, body, urgent = false }) {
   bodyEl.hidden = true; // در ابتدا بسته است
   bodyEl.append(body);
 
+  function setOpen(isOpen) {
+    header.setAttribute("aria-expanded", String(isOpen));
+    bodyEl.hidden = !isOpen;
+  }
+
   header.addEventListener("click", () => {
-    const willOpen = header.getAttribute("aria-expanded") !== "true";
-    header.setAttribute("aria-expanded", String(willOpen));
-    bodyEl.hidden = !willOpen;
+    setOpen(header.getAttribute("aria-expanded") !== "true");
   });
 
   box.append(header, bodyEl);
 
   return {
     element: box,
+    // باز کردن از بیرون (مثلاً برای نشان دادن پیام خطا داخل باکس)
+    open() {
+      setOpen(true);
+    },
     // خلاصه کنار عنوان، فقط وقتی باکس بسته است دیده می‌شود
     setSummary(text) {
       summary.textContent = text;

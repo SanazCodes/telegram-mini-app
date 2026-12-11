@@ -6,6 +6,7 @@
 // (sanitizeNote): فقط فیلدهای شناخته‌شده با نوع درست می‌مانند. متن یادداشت هم هرگز لاگ نمی‌شود.
 
 import { addDays, toIsoDate } from "../utils/date-fa.js";
+import { checkReminder } from "../logic/reminder.js";
 
 // فقط برای دیدن حالت‌ها در زمان ساخت:
 // "mock": یادداشت‌های آزمایشی بار اول ساخته می‌شوند و بعد یادداشت‌های ذخیره‌شده می‌مانند
@@ -85,6 +86,8 @@ function sanitizeNote(raw) {
   if (id === null || title === "") return null;
 
   const isDone = raw.isDone === true;
+  const reminderDate = cleanDate(raw.reminderDate);
+  const reminderTime = cleanTime(raw.reminderTime);
   return {
     id,
     ownerId: cleanId(raw.ownerId, CURRENT_USER_ID),
@@ -95,9 +98,13 @@ function sanitizeNote(raw) {
     isUrgent: raw.isUrgent === true,
     dueDate: cleanDate(raw.dueDate),
     dueTime: cleanTime(raw.dueTime),
-    reminderEnabled: raw.reminderEnabled === true,
-    reminderDate: cleanDate(raw.reminderDate),
-    reminderTime: cleanTime(raw.reminderTime),
+    // یادآور فقط وقتی فعال است که تاریخ و ساعتش هر دو درست باشند
+    reminderEnabled:
+      raw.reminderEnabled === true &&
+      reminderDate !== null &&
+      reminderTime !== null,
+    reminderDate,
+    reminderTime,
     isDone,
     doneAt: isDone ? cleanDateTime(raw.doneAt) : null,
     assigneeId: cleanId(raw.assigneeId),
@@ -280,6 +287,12 @@ export async function loadNotes() {
 // اگر عنوان درست نباشد یا ذخیره نشود، خطا می‌دهد.
 export function addNote(values) {
   if (SEED_MODE === "save-error") throw new Error("storage-failed");
+
+  // صفحه افزودن این را پیش از ذخیره چک می‌کند، ولی انبار هم دوباره چک می‌کند (به صفحه اعتماد نمی‌کنیم).
+  // «بعد از موعد» با تأیید کاربر مجاز است و اینجا رد نمی‌شود.
+  const reminderCheck = checkReminder(values);
+  if (reminderCheck === "missing" || reminderCheck === "past")
+    throw new Error("invalid-reminder");
 
   const note = sanitizeNote({
     ...values,

@@ -1,0 +1,47 @@
+/* confirm-dialog.css — پنجره تأیید (در بوم نیست؛ طراحی از ما، با رنگ‌ها و اندازه‌های سیستم طراحی) */
+
+/* پنجره تأیید وسط صفحه می‌نشیند (پنجره تقویم از بالا می‌آید) */
+.dialog-overlay--center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.confirm-dialog {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-5);
+  border-radius: var(--radius-dialog);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-dialog);
+}
+
+.confirm-dialog__title {
+  margin: 0;
+  font-size: var(--font-size-17);
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.confirm-dialog__message {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-15);
+  line-height: 24px;
+  color: var(--color-text-secondary);
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  gap: 10px;
+  margin-block-start: var(--space-5);
+}
+
+.confirm-dialog__actions button {
+  flex: 1;
+  width: auto;
+  height: 48px;
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-15);
+}

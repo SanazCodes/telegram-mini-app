@@ -28,6 +28,7 @@ const getTomorrowIso = () => toIsoDate(addDays(new Date(), 1));
 // onChange(مقدارها) با هر تغییر صدا زده می‌شود. مقدارها:
 // { dueDate, dueTime, reminderEnabled, reminderDate, reminderTime }
 // تاریخ‌ها مثل "۲۰۲۶-۱۲-۰۱" و ساعت‌ها مثل "14:00"؛ مقدار خالی null است.
+// خروجی: { element, showReminderError(text) }
 export function createDateTimeBox({ onChange }) {
   const state = {
     dueDate: null,
@@ -40,6 +41,7 @@ export function createDateTimeBox({ onChange }) {
   // تغییر توسط کاربر: ظاهر را به‌روز می‌کنیم و به بیرون خبر می‌دهیم
   function update(changes) {
     Object.assign(state, changes);
+    reminderError.hidden = true; // هر تغییر، پیام خطای قبلی را برمی‌دارد
     render();
     onChange?.({ ...state });
   }
@@ -123,6 +125,12 @@ export function createDateTimeBox({ onChange }) {
     }).element,
   );
 
+  // پیام خطای یادآور زیر فیلدهای یادآور (فقط هنگام ذخیره نشان داده می‌شود)
+  const reminderError = document.createElement("p");
+  reminderError.className = "field-error";
+  reminderError.setAttribute("role", "alert");
+  reminderError.hidden = true;
+
   body.append(
     dateLabel,
     chipRow,
@@ -130,6 +138,7 @@ export function createDateTimeBox({ onChange }) {
     dueTimeField.element,
     reminderRow,
     reminderFields,
+    reminderError,
   );
 
   const box = createAccordion({
@@ -173,5 +182,15 @@ export function createDateTimeBox({ onChange }) {
   }
 
   render(); // فقط ظاهر اولیه؛ به بیرون خبر نمی‌دهیم
-  return box.element;
+
+  return {
+    element: box.element,
+    // باکس را باز می‌کند و پیام خطا را زیر فیلدهای یادآور نشان می‌دهد
+    showReminderError(text) {
+      box.open();
+      reminderError.textContent = text;
+      reminderError.hidden = false;
+      reminderError.scrollIntoView({ block: "nearest" });
+    },
+  };
 }

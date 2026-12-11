@@ -32,3 +32,12 @@
 .text-field::placeholder {
   color: var(--color-text-hint);
 }
+
+/* پیام خطای زیر فیلدها (در بوم نیست؛ طراحی از ما) */
+.field-error {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-13);
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--color-urgent);
+}
